@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash Drawer Counter: OMR and AED close of day</title>
+  <meta name="description" content="Count notes and coins in the till, take off the opening float, compare with expected cash sales and print a close-of-day sheet. OMR, AED, SAR, QAR.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Cash Drawer Counter</h1><select id="cur" aria-label="Currency" style="width:auto"><option>OMR</option><option>AED</option><option>SAR</option><option>QAR</option></select></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field"><span>Cashier</span><input id="who"></label>
+        <label class="field"><span>Date</span><input id="day" type="date"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Opening float</span><input id="float" type="number" step="any" min="0" value="10"></label>
+        <label class="field"><span>Expected cash sales (from POS)</span><input id="expected" type="number" step="any" min="0"></label>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Notes</h3><div id="notes"></div>
+      <h3>Coins</h3><div id="coins"></div>
+      <div class="actions"><button type="button" id="reset">Clear counts</button></div>
+    </section>
+    <section class="card" aria-live="polite">
+      <p class="muted">Counted in drawer</p><p class="big" id="total"></p>
+      <p id="sales"></p><p id="diff"></p><p class="muted" id="keep"></p>
+      <div class="actions"><button type="button" id="print">Print close-of-day sheet</button></div>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/cash-drawer-counter">Source on GitHub</a> · MIT</footer>
+  <script src="drawer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

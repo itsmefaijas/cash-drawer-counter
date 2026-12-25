@@ -1,0 +1,1 @@
+{ "name": "cash-drawer-counter", "version": "1.0.0", "description": "Cash drawer counter for Gulf currencies", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "drawer.js", "scripts": { "test": "node --test" } }
