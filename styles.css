@@ -98,3 +98,13 @@ footer a{color:var(--blue);font-weight:600}
 .big{font-size:2rem;font-weight:700;color:var(--blue)}
 .ok{color:#1b7f3b}.bad{color:var(--err)}
 h3{margin:.8rem 0 .3rem}
+
+/* v3 features */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+@media (max-width:560px){.split{grid-template-columns:1fr}}
+.split>div{border:1px solid var(--line);border-radius:var(--r-sm);padding:.4rem 1rem .8rem}
+.split h3{font-size:.95rem;margin:.6rem 0 0}
+.split ul{margin:.3rem 0 0;padding-inline-start:1.1rem;font-variant-numeric:tabular-nums}
+.big.sm{font-size:1.4rem;margin:.2rem 0}
+#hist td:last-child button{background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--muted)}
+@media print{#histCard,#saveClose{display:none}}

@@ -7,6 +7,9 @@ Close the till in a minute. Count each note and coin, take off the opening float
 - OMR (50 rials down to 5 baisa), AED, SAR and QAR denominations
 - Running total and number of pieces
 - Over / short against expected cash sales
+- **Cash paid out** (petty cash, refunds) is taken off what the drawer should hold
+- **Keep or bank**: splits the counted notes and coins into tomorrow's float (small change first) and the bank deposit, with a list of each
+- **History of closes** on this device, with over / short for each day and a CSV download
 - Suggests which notes and coins to keep for tomorrow's float
 - Remembers the counts on this device until you clear them; print-friendly
 

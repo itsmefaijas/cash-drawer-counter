@@ -28,6 +28,8 @@
         <label class="field"><span>Opening float</span><input id="float" type="number" step="any" min="0" value="10"></label>
         <label class="field"><span>Expected cash sales (from POS)</span><input id="expected" type="number" step="any" min="0"></label>
       </div>
+      <label class="field"><span>Cash paid out from the drawer today</span><input id="paidOut" type="number" step="any" min="0" placeholder="0">
+        <small>Petty cash, supplier payments or refunds taken from the till.</small></label>
     </section>
     <section class="card">
       <h3>Notes</h3><div id="notes"></div>
@@ -37,7 +39,19 @@
     <section class="card" aria-live="polite">
       <p class="muted">Counted in drawer</p><p class="big" id="total"></p>
       <p id="sales"></p><p id="diff"></p><p class="muted" id="keep"></p>
-      <div class="actions"><button type="button" id="print">Print close-of-day sheet</button></div>
+      <div class="split" id="split" hidden>
+        <div><h3>Keep in the drawer</h3><p class="big sm" id="keepTotal"></p><ul id="keepList"></ul></div>
+        <div><h3>Take to the bank</h3><p class="big sm" id="depTotal"></p><ul id="depList"></ul></div>
+      </div>
+      <p id="splitNote" class="note" hidden></p>
+      <div class="actions"><button type="button" id="print">Print close-of-day sheet</button><button type="button" id="saveClose">Save this close</button></div>
+      <p id="msg" class="muted" role="status"></p>
+    </section>
+    <section class="card" id="histCard">
+      <h2>Past closes on this device</h2>
+      <table id="hist"><thead><tr><th>Date</th><th>Cashier</th><th>Counted</th><th>Over / short</th><th></th></tr></thead><tbody></tbody></table>
+      <p id="histEmpty" class="muted">No saved closes yet. Press "Save this close" at the end of a shift.</p>
+      <div class="actions"><button type="button" id="histCsv">Download CSV</button><button type="button" id="histClear">Clear history</button></div>
     </section>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/cash-drawer-counter">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
