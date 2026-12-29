@@ -11,6 +11,8 @@
     SAR: { decimals: 2, notes: [50000, 20000, 10000, 5000, 1000, 500], coins: [200, 100, 50, 25, 10, 5] },
     QAR: { decimals: 2, notes: [50000, 20000, 10000, 5000, 1000, 500, 100], coins: [50, 25] }
   };
+  /** currency name shown to people: RO for the Omani rial */
+  function name(cur) { return cur === 'OMR' ? 'RO' : cur; }
   function label(v, d) { var s = (v / Math.pow(10, d)).toFixed(d).replace(/\.?0+$/, ''); return s; }
   /** counts: { value(minor): count } -> totals */
   function count(counts, expectedMinor, floatMinor) {
@@ -72,9 +74,9 @@
     var f = function (x) { return (x / Math.pow(10, decimals)).toFixed(decimals); };
     var q = function (s) { s = String(s == null ? '' : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     return ['date,cashier,currency,counted,float,paid_out,expected_sales,difference'].concat((rows || []).map(function (r) {
-      return [r.day, q(r.who), r.cur, f(r.total), f(r.float), f(r.paidOut || 0), f(r.expected), f(r.difference)].join(',');
+      return [r.day, q(r.who), name(r.cur), f(r.total), f(r.float), f(r.paidOut || 0), f(r.expected), f(r.difference)].join(',');
     })).join('\n');
   }
 
-  return { CURRENCIES: CURRENCIES, label: label, count: count, breakdown: breakdown, split: split, expectedInDrawer: expectedInDrawer, historyCsv: historyCsv };
+  return { CURRENCIES: CURRENCIES, name: name, label: label, count: count, breakdown: breakdown, split: split, expectedInDrawer: expectedInDrawer, historyCsv: historyCsv };
 });

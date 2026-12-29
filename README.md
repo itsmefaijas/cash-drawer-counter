@@ -4,7 +4,7 @@ Close the till in a minute. Count each note and coin, take off the opening float
 
 **Live demo:** https://itsmefaijas.github.io/cash-drawer-counter/
 
-- OMR (50 rials down to 5 baisa), AED, SAR and QAR denominations
+- RO, the Omani rial (50 rials down to 5 baisa), AED, SAR and QAR denominations
 - Running total and number of pieces
 - Over / short against expected cash sales
 - **Cash paid out** (petty cash, refunds) is taken off what the drawer should hold

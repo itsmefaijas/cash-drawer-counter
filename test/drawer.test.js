@@ -48,5 +48,5 @@ test('expected in drawer takes off cash paid out', () => {
 
 test('history CSV', () => {
   const csv = D.historyCsv([{ day: '2026-12-27', who: 'Ali, P', cur: 'OMR', total: 43950, float: 10000, paidOut: 0, expected: 33000, difference: 950 }], 3);
-  assert.equal(csv.split('\n')[1], '2026-12-27,"Ali, P",OMR,43.950,10.000,0.000,33.000,0.950');
+  assert.equal(csv.split('\n')[1], '2026-12-27,"Ali, P",RO,43.950,10.000,0.000,33.000,0.950');
 });

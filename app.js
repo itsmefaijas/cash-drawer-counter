@@ -4,7 +4,7 @@
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   var counts = {};
   function cfg() { return Drawer.CURRENCIES[$('cur').value]; }
-  function m(minor) { var c = cfg(); return $('cur').value + ' ' + (minor / Math.pow(10, c.decimals)).toFixed(c.decimals); }
+  function m(minor) { var c = cfg(); return Drawer.name($('cur').value) + ' ' + (minor / Math.pow(10, c.decimals)).toFixed(c.decimals); }
   function toMinor(x) { return Math.round((Number(x) || 0) * Math.pow(10, cfg().decimals)); }
   function build() {
     var c = cfg();
@@ -45,7 +45,7 @@
   var last = null, hist = [];
   try { hist = JSON.parse(localStorage.getItem('cdc-history') || '[]'); } catch (_) { hist = []; }
   function saveHist() { try { localStorage.setItem('cdc-history', JSON.stringify(hist)); } catch (_) {} }
-  function fmtH(h, minor) { var d = Drawer.CURRENCIES[h.cur].decimals; return h.cur + ' ' + (minor / Math.pow(10, d)).toFixed(d); }
+  function fmtH(h, minor) { var d = Drawer.CURRENCIES[h.cur].decimals; return Drawer.name(h.cur) + ' ' + (minor / Math.pow(10, d)).toFixed(d); }
   function renderHist() {
     var tb = $('hist').tBodies[0]; tb.innerHTML = '';
     hist.slice().reverse().forEach(function (h) {
